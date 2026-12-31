@@ -12,6 +12,10 @@ license = "MIT"
 authors = [{name = "ronin1770"}]
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/ronin1770/hook-scout"
+Issues = "https://github.com/ronin1770/hook-scout/issues"
+
 [project.optional-dependencies]
 transcribe = ["faster-whisper>=1.1,<2"]
 resolve = ["yt-dlp>=2024.10"]
@@ -24,6 +28,9 @@ hook-scout = "hook_scout.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hook_scout"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/hook_scout", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

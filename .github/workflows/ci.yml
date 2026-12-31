@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[all,dev]'
+      - run: ruff check .
+      - run: mypy src
+      - run: pytest
+      - run: python -m build
+      - run: |
+          python -m venv /tmp/hook-scout-clean
+          /tmp/hook-scout-clean/bin/pip install dist/*.whl
+          /tmp/hook-scout-clean/bin/python -c 'import hook_scout; print(hook_scout.__version__)'

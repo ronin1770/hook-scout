@@ -67,6 +67,43 @@ hook-scout extract --url /path/to/video.mp4 --model small --device cpu --compute
 
 The CLI requires `hook-scout[cli]`; Reel page resolution also requires `hook-scout[resolve]`. Only publicly accessible media may resolve. Hook-Scout supplies no credentials, does not bypass access controls, and does not download media without a user-initiated extraction call. Direct URLs must point to supported media files. Download, FFmpeg, and STT failures are reported separately in result JSON.
 
-## Development and releases
+## Development and PyPI Publishing
 
-On a development server, install `.[all,dev]`, run `pytest`, `ruff check .`, `mypy src`, and `python -m build`. Check wheel and sdist installation in a clean environment before release. PyPI name availability, actual dependency resolution, and package installation have not been verified locally. CI performs these checks. TestPyPI and PyPI trusted publishing require repository environments and explicit release approval; no credentials are stored here.
+### End-user installation
+
+After the first release is published to PyPI, install the package with `python -m pip install hook-scout`. Add only the extras needed for your use: `hook-scout[transcribe]` for `faster-whisper`, `hook-scout[resolve]` for `yt-dlp`, or `hook-scout[cli]` for the command-line interface. For all three, use `hook-scout[all]`. FFmpeg is a separate system installation. The default transcription settings use CPU and `int8`; CPU compatibility is **Pending Manual QA**.
+
+### Developer setup and manual QA
+
+Run the following commands on the development server. They have not been executed for this packaging change, and every check below is **Pending Manual QA**.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[all,dev]'
+python -m pip install --upgrade build twine
+python -m build
+python -m twine check dist/*
+```
+
+Inspect both `dist/*.whl` and `dist/*.tar.gz` to confirm they contain the intended package and metadata, and no virtual environments, research files, downloaded media, or generated transcripts. Check the package name and version in the distribution metadata. Then use a fresh virtual environment for installation and import checks:
+
+```bash
+python3.11 -m venv /tmp/hook-scout-package-qa
+/tmp/hook-scout-package-qa/bin/python -m pip install dist/*.whl
+/tmp/hook-scout-package-qa/bin/python -c 'import hook_scout; from hook_scout import HookExtractor, ExtractorConfig, SourceItem, Segment, ExtractionResult, ExtractionStatus, AcquisitionStatus; print(hook_scout.__version__)'
+/tmp/hook-scout-package-qa/bin/python -m pip show hook-scout
+wheel=$(find dist -maxdepth 1 -name '*.whl' -print -quit)
+/tmp/hook-scout-package-qa/bin/python -m pip install "${wheel}[transcribe]"
+/tmp/hook-scout-package-qa/bin/python -m pip install "${wheel}[resolve]"
+/tmp/hook-scout-package-qa/bin/python -m pip install "${wheel}[cli]"
+/tmp/hook-scout-package-qa/bin/hook-scout --help
+```
+
+Confirm that each optional group installs and that a CPU-only extraction runs with `device="cpu"` and `compute_type="int8"` on the development server. This runtime check needs suitable authorized media, FFmpeg, and any model download access. Wheel installation, public imports, optional dependencies, CLI availability, and CPU operation are **Pending Manual QA**. Do not treat a passing build alone as runtime verification.
+
+### Trusted Publishing and first release
+
+Create the GitHub repository environment `pypi` in `ronin1770/hook-scout`. Configure a pending Trusted Publisher on PyPI with project `hook-scout`, owner `ronin1770`, repository `hook-scout`, workflow `publish.yml`, and environment `pypi`. These names must match exactly. No PyPI API token or password is needed in the repository. The GitHub environment and PyPI publisher configuration are **Pending Manual QA**.
+
+For a future release, update `pyproject.toml` and `src/hook_scout/__init__.py` to the same `X.Y.Z` version, complete manual QA, and obtain separate publication approval. Then create a `vX.Y.Z` tag on the intended commit and publish a GitHub Release for that tag. Publishing the Release starts the workflow: it rejects pre-releases and tags that do not match the package version, builds the wheel and source distribution, runs `twine check`, and publishes to PyPI using GitHub OIDC through the `pypi` environment. Draft releases do not trigger publication. Do not create the tag or Release until release approval has been given.
