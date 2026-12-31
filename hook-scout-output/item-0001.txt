@@ -1,0 +1,4 @@
+Source: https://www.instagram.com/reel/DhgpClNISJp
+Status: transcribed
+
+This I found is the easiest way to benchmark a model if you're interested in getting into local AI and testing models yourself So if you haven't already make sure to download Olama. Olama is a place where you know, you're able to

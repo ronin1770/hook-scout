@@ -1,0 +1,35 @@
+{
+  "source": {
+    "source": "https://www.instagram.com/reel/DhgpClNISJp",
+    "source_id": null,
+    "creator": null,
+    "metadata": {},
+    "source_filename": null,
+    "research_source_file": null,
+    "snapshot_utc": null
+  },
+  "status": "transcribed",
+  "acquisition_status": "acquired",
+  "transcript": "This I found is the easiest way to benchmark a model if you're interested in getting into local AI and testing models yourself So if you haven't already make sure to download Olama. Olama is a place where you know, you're able to",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 7.1,
+      "text": "This I found is the easiest way to benchmark a model if you're interested in getting into local AI and testing models yourself"
+    },
+    {
+      "start": 7.46,
+      "end": 14.56,
+      "text": "So if you haven't already make sure to download Olama. Olama is a place where you know, you're able to"
+    }
+  ],
+  "requested_window_seconds": 15,
+  "actual_window_seconds": 15.1146875,
+  "transcription_settings": {
+    "model": "small",
+    "device": "cpu",
+    "compute_type": "int8"
+  },
+  "error": null,
+  "media_path": null
+}
