@@ -19,11 +19,17 @@ class MonidAdapter:
         for index, reel in enumerate(data["selected_reels"]):
             if not isinstance(reel, dict) or not reel.get("reel_id") or not reel.get("reel_url"):
                 raise SourceFormatError(f"selected_reels[{index}] needs reel_id and reel_url")
-            items.append(SourceItem(
-                source=str(reel["reel_url"]), source_id=str(reel["reel_id"]),
-                creator=reel.get("creator"),
-                metadata={k: v for k, v in reel.items() if k not in {"reel_id", "reel_url", "creator"}},
-                source_filename=str(file_path), research_source_file=data.get("source_file"),
-                snapshot_utc=data.get("snapshot_utc"),
-            ))
+            items.append(
+                SourceItem(
+                    source=str(reel["reel_url"]),
+                    source_id=str(reel["reel_id"]),
+                    creator=reel.get("creator"),
+                    metadata={
+                        k: v for k, v in reel.items() if k not in {"reel_id", "reel_url", "creator"}
+                    },
+                    source_filename=str(file_path),
+                    research_source_file=data.get("source_file"),
+                    snapshot_utc=data.get("snapshot_utc"),
+                )
+            )
         return items

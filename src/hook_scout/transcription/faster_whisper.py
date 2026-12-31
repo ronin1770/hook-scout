@@ -17,7 +17,15 @@ class FasterWhisperTranscriber:
             try:
                 from faster_whisper import WhisperModel
             except ImportError as exc:
-                raise MissingDependencyError("Install hook-scout[transcribe] for faster-whisper") from exc
-            self._model = WhisperModel(self.model_name, device=self.device, compute_type=self.compute_type)
+                raise MissingDependencyError(
+                    "Install hook-scout[transcribe] for faster-whisper"
+                ) from exc
+            self._model = WhisperModel(
+                self.model_name, device=self.device, compute_type=self.compute_type
+            )
         segments, info = self._model.transcribe(str(audio), vad_filter=True)
-        return [Segment(float(s.start), float(s.end), s.text.strip()) for s in segments if s.text.strip()], float(info.duration)
+        return [
+            Segment(float(s.start), float(s.end), s.text.strip())
+            for s in segments
+            if s.text.strip()
+        ], float(info.duration)

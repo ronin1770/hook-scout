@@ -24,7 +24,10 @@ from hook_scout import HookExtractor
 from hook_scout.media.yt_dlp import YtDlpResolver
 
 extractor = HookExtractor(
-    model="small", device="cpu", compute_type="int8", hook_seconds=15,
+    model="small",
+    device="cpu",
+    compute_type="int8",
+    hook_seconds=15,
     resolver=YtDlpResolver(),
 )
 result = extractor.extract("https://www.instagram.com/reel/DhgpClNISJp")

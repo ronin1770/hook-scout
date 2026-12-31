@@ -28,9 +28,14 @@ def main() -> None:
     ) -> None:
         if (input is None) == (url is None):
             raise typer.BadParameter("Supply exactly one of --input or --url")
-        extractor = HookExtractor(model=model, device=device, compute_type=compute_type,
-                                  hook_seconds=hook_seconds, keep_media=keep_media,
-                                  resolver=YtDlpResolver())
+        extractor = HookExtractor(
+            model=model,
+            device=device,
+            compute_type=compute_type,
+            hook_seconds=hook_seconds,
+            keep_media=keep_media,
+            resolver=YtDlpResolver(),
+        )
         if input is not None:
             results = extractor.extract_from_monid(input, output_dir)
         else:

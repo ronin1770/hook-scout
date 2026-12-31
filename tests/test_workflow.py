@@ -27,8 +27,9 @@ class FakeSTT:
 def test_local_window_and_export(tmp_path):
     media = tmp_path / "input.mp4"
     media.write_bytes(b"fixture")
-    extractor = HookExtractor(hook_seconds=15, audio_extractor=FakeAudio(),
-                              transcriber=FakeSTT([Segment(0, 1, "hello")]))
+    extractor = HookExtractor(
+        hook_seconds=15, audio_extractor=FakeAudio(), transcriber=FakeSTT([Segment(0, 1, "hello")])
+    )
     result = extractor.extract(SourceItem(str(media), source_id="one"))
     assert result.status == ExtractionStatus.SUCCESS
     assert result.acquisition_status == AcquisitionStatus.ACQUIRED
@@ -52,7 +53,9 @@ def test_duplicate_source_id_has_separate_output(tmp_path):
     media = tmp_path / "input.mp4"
     media.write_bytes(b"fixture")
     extractor = HookExtractor(audio_extractor=FakeAudio(), transcriber=FakeSTT([]))
-    results = extractor.extract_batch([SourceItem(str(media), "same"), SourceItem(str(media), "same")], tmp_path / "out")
+    results = extractor.extract_batch(
+        [SourceItem(str(media), "same"), SourceItem(str(media), "same")], tmp_path / "out"
+    )
     assert results[1].status == ExtractionStatus.DUPLICATE
     assert (tmp_path / "out/same.json").exists()
     assert (tmp_path / "out/same-duplicate-0002.json").exists()
@@ -74,7 +77,9 @@ class FailingSTT:
 def test_distinct_processing_failures(tmp_path):
     media = tmp_path / "input.mp4"
     media.write_bytes(b"fixture")
-    missing_ffmpeg = HookExtractor(audio_extractor=FailingAudio(MissingDependencyError("install ffmpeg")))
+    missing_ffmpeg = HookExtractor(
+        audio_extractor=FailingAudio(MissingDependencyError("install ffmpeg"))
+    )
     bad_audio = HookExtractor(audio_extractor=FailingAudio(MediaError("invalid media")))
     bad_stt = HookExtractor(audio_extractor=FakeAudio(), transcriber=FailingSTT())
     assert missing_ffmpeg.extract(str(media)).status == ExtractionStatus.FFMPEG_MISSING
